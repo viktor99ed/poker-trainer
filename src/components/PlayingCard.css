@@ -1,0 +1,83 @@
+.playing-card {
+  --card-fs: 15px;
+  position: relative;
+  width: clamp(88px, 22vw, 120px);
+  aspect-ratio: 2.5 / 3.5;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #fffef8 0%, #f3efe4 100%);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  color: #1a1a1a;
+  user-select: none;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-size: var(--card-fs);
+}
+
+.playing-card--sm {
+  --card-fs: 12px;
+  width: 64px;
+  border-radius: 9px;
+}
+
+.playing-card.is-red {
+  color: #c62828;
+}
+
+.playing-card.is-black {
+  color: #15202b;
+}
+
+.playing-card__corner {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.92;
+  font-weight: 800;
+}
+
+.playing-card__corner--tl {
+  top: 0.35em;
+  left: 0.35em;
+}
+
+.playing-card__corner--br {
+  right: 0.35em;
+  bottom: 0.35em;
+  transform: rotate(180deg);
+}
+
+.playing-card__rank {
+  font-size: 1.45em;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.playing-card__suit {
+  font-size: 1.2em;
+  margin-top: 0.05em;
+}
+
+.playing-card__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2.55em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.playing-card--sm .playing-card__rank {
+  font-size: 1.55em;
+}
+
+.playing-card--sm .playing-card__suit {
+  font-size: 1.3em;
+}
+
+.playing-card--sm .playing-card__center {
+  font-size: 2.35em;
+}

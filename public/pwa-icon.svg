@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Poker Trainer">
+  <rect width="512" height="512" rx="96" fill="#0d3d28"/>
+  <rect x="36" y="36" width="440" height="440" rx="72" fill="#145536"/>
+  <circle cx="256" cy="256" r="168" fill="#1f6b45"/>
+  <path fill="#f4e8c8" d="M256 118c38 52 86 86 86 138 0 48-38 86-86 86s-86-38-86-86c0-52 48-86 86-138z"/>
+  <circle cx="256" cy="368" r="28" fill="#d4af37"/>
+  <text x="256" y="250" text-anchor="middle" font-family="Georgia, serif" font-size="120" font-weight="700" fill="#0d3d28">A</text>
+</svg>

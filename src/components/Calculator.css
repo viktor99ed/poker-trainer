@@ -1,0 +1,208 @@
+.calc {
+  min-height: 100dvh;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+}
+
+.calc__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.calc__brand {
+  margin: 0;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #f4e8c8;
+}
+
+.calc__sub {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: #a7bba3;
+}
+
+.calc__back {
+  appearance: none;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(0, 0, 0, 0.28);
+  color: #f4e8c8;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.calc__panel {
+  border-radius: 24px;
+  padding: 18px 14px 20px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.07), transparent 50%),
+    linear-gradient(165deg, #1f6b45 0%, #145536 50%, #0d3d28 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(212, 175, 55, 0.3),
+    0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+.calc__label {
+  margin: 0 0 10px;
+  text-align: center;
+  color: #d7e8d2;
+  font-size: 0.9rem;
+}
+
+.calc__picked {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.calc__slot {
+  width: clamp(88px, 22vw, 120px);
+  aspect-ratio: 2.5 / 3.5;
+  border-radius: 12px;
+  border: 2px dashed rgba(244, 232, 200, 0.35);
+  display: grid;
+  place-items: center;
+  color: rgba(244, 232, 200, 0.55);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.calc__hand {
+  margin: 0 0 8px;
+  text-align: center;
+  font-weight: 700;
+  color: #f4e8c8;
+}
+
+.calc__clear {
+  display: block;
+  margin: 0 auto 14px;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #c7d4c0;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.calc__clear:disabled {
+  opacity: 0.4;
+  cursor: default;
+  text-decoration: none;
+}
+
+.calc__deck {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.calc__suit-row {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(36px, 1fr));
+  gap: 4px;
+  min-width: 520px;
+}
+
+.calc__chip {
+  appearance: none;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 4px 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #fffef8;
+  cursor: pointer;
+}
+
+.calc__chip.is-red {
+  color: #c62828;
+}
+
+.calc__chip.is-black {
+  color: #15202b;
+}
+
+.calc__chip.is-selected {
+  outline: 2px solid #d4af37;
+  outline-offset: 1px;
+  filter: brightness(0.92);
+}
+
+.calc__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.calc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  text-align: left;
+  color: #d7e8d2;
+  font-size: 0.85rem;
+}
+
+.calc__field input {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff8e7;
+  padding: 12px 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.calc__result {
+  margin-top: 4px;
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(0, 0, 0, 0.28);
+  text-align: left;
+  color: #e8f0e4;
+  line-height: 1.5;
+}
+
+.calc__result p {
+  margin: 0 0 8px;
+}
+
+.calc__result p:last-child {
+  margin-bottom: 0;
+}
+
+.calc__formula {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.92rem;
+  color: #f0d78c;
+}
+
+.calc__hint {
+  color: #b7cbb0;
+}
+
+.calc__result .ok {
+  color: #7dffb0;
+  font-weight: 700;
+}
+
+.calc__result .bad {
+  color: #ffb0a6;
+  font-weight: 700;
+}

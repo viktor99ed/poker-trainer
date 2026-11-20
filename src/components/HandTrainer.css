@@ -1,0 +1,283 @@
+.hand {
+  min-height: 100dvh;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+}
+
+.hand__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.hand__brand {
+  margin: 0;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #f4e8c8;
+}
+
+.hand__sub {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: #a7bba3;
+}
+
+.hand__back,
+.hand__reconfigure {
+  appearance: none;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(0, 0, 0, 0.28);
+  color: #f4e8c8;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hand__reconfigure {
+  width: 100%;
+  margin-top: 10px;
+  background: transparent;
+}
+
+.hand__setup,
+.hand__table {
+  border-radius: 24px;
+  padding: 18px 14px 20px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.07), transparent 50%),
+    linear-gradient(165deg, #1f6b45 0%, #145536 50%, #0d3d28 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(212, 175, 55, 0.3),
+    0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+.hand__setup-title {
+  margin: 0 0 14px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff8e7;
+}
+
+.hand__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: #d7e8d2;
+  font-size: 0.9rem;
+}
+
+.hand__field input {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff8e7;
+  padding: 12px 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.hand__hint {
+  margin: 0 0 16px;
+  color: #b7cbb0;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.hand__status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  justify-content: center;
+  margin-bottom: 14px;
+  color: #f4e8c8;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.hand__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hand__board {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  min-height: 96px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.hand__board-empty {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+
+.hand__slot {
+  width: 64px;
+  aspect-ratio: 2.5 / 3.5;
+  border-radius: 9px;
+  border: 2px dashed rgba(244, 232, 200, 0.28);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.hand__seat-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hand__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #f4e8c8;
+  flex-shrink: 0;
+}
+
+.hand__seat-stack,
+.hand__seat-bet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.hand__badge--fold {
+  color: #ffb0a6;
+}
+
+.hand__badge--check,
+.hand__badge--call {
+  color: #7dffb0;
+}
+
+.hand__badge--raise {
+  color: #f0d78c;
+}
+
+.hand__badge--pot {
+  color: #f0d78c;
+  font-size: 0.8rem;
+}
+
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hand__delta {
+  margin: 0 0 12px;
+  font-size: 1.3rem;
+}
+
+.hand__seats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.hand__seat {
+  border-radius: 14px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.28);
+  text-align: center;
+  color: #d7e8d2;
+  font-size: 0.85rem;
+}
+
+.hand__seat.is-hero {
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.55);
+}
+
+.hand__seat.is-turn {
+  box-shadow: inset 0 0 0 2px rgba(62, 207, 122, 0.7);
+}
+
+.hand__seat.is-folded {
+  opacity: 0.45;
+}
+
+.hand__seat.is-folded-end {
+  opacity: 0.85;
+}
+
+.hand__seat.is-winner {
+  box-shadow: inset 0 0 0 2px rgba(240, 215, 140, 0.85);
+}
+
+.hand__seat.is-missed {
+  box-shadow: inset 0 0 0 2px transparent;
+  outline: 2px dashed rgba(240, 215, 140, 0.95);
+  outline-offset: -2px;
+}
+
+.hand__seat-name {
+  font-weight: 800;
+  color: #f4e8c8;
+}
+
+.hand__seat-stack,
+.hand__seat-bet,
+.hand__seat-cat {
+  margin-top: 2px;
+}
+
+.hand__seat-cat {
+  color: #f0d78c;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.hand__seat-cards {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.hand__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hand__actions .btn {
+  width: 100%;
+}
+
+.hand__waiting {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+  color: #c7d4c0;
+}
+
+.hand__end {
+  text-align: center;
+  color: #e8f0e4;
+}
+
+.hand__end p {
+  margin: 0 0 12px;
+}
