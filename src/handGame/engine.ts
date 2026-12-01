@@ -59,6 +59,7 @@ function cloneState(state: HandState): HandState {
       ...s,
       hole: s.hole ? ([s.hole[0], s.hole[1]] as [Card, Card]) : null,
     })),
+    heroStackAtStart: state.heroStackAtStart,
   }
   setDeck(copy, [...deckOf(state)])
   setNeed(copy, [...getNeed(state)])
@@ -70,6 +71,19 @@ function markNeedAct(state: HandState, exceptId?: number): void {
   setNeed(state, ids)
 }
 
+function resolveSeatStack(
+  id: number,
+  players: number,
+  defaultStack: number,
+  stacks: number[] | undefined,
+  bb: number,
+): number {
+  const raw = stacks && stacks.length === players ? stacks[id] : defaultStack
+  // Выбывших с меньше BB возвращаем в игру с полным бай-ином
+  if (raw < bb) return defaultStack
+  return raw
+}
+
 export function createHand(options: SetupOptions): HandState {
   const players = Math.min(8, Math.max(2, options.players))
   const startStack = options.startStack ?? START_STACK
@@ -78,7 +92,11 @@ export function createHand(options: SetupOptions): HandState {
   const deck = shuffle(createDeck())
   let di = 0
 
-  const heroSeat = Math.floor(Math.random() * players)
+  const heroSeat =
+    options.heroSeat != null && options.heroSeat >= 0 && options.heroSeat < players
+      ? options.heroSeat
+      : Math.floor(Math.random() * players)
+
   const seats: Seat[] = Array.from({ length: players }, (_, id) => {
     const hole: [Card, Card] = [deck[di++], deck[di++]]
     return {
@@ -86,7 +104,7 @@ export function createHand(options: SetupOptions): HandState {
       name: id === heroSeat ? 'Ты' : `Бот ${id + 1}`,
       isHero: id === heroSeat,
       hole,
-      stack: startStack,
+      stack: resolveSeatStack(id, players, startStack, options.stacks, bb),
       bet: 0,
       folded: false,
       allIn: false,
@@ -94,13 +112,18 @@ export function createHand(options: SetupOptions): HandState {
     }
   })
 
-  const dealer = Math.floor(Math.random() * players)
+  const dealer =
+    options.dealer != null && options.dealer >= 0 && options.dealer < players
+      ? options.dealer
+      : Math.floor(Math.random() * players)
   const sbIdx = nextIndex(dealer, seats, () => true)
   const bbIdx = nextIndex(sbIdx, seats, () => true)
 
   let pot = 0
   pot = putChips(seats[sbIdx], Math.min(sb, seats[sbIdx].stack), pot)
   pot = putChips(seats[bbIdx], Math.min(bb, seats[bbIdx].stack), pot)
+
+  const heroStackAtStart = seats[heroSeat].stack + seats[heroSeat].bet
 
   const state = {
     seats,
@@ -118,15 +141,13 @@ export function createHand(options: SetupOptions): HandState {
     message: 'Префлоп · блайнды поставлены',
     winners: [] as number[],
     heroDelta: null as number | null,
+    heroStackAtStart,
     results: [],
     missedNuts: [],
   } as HandState
 
   setDeck(state, deck.slice(di))
   markNeedAct(state)
-  // blinds already "acted" for matching purposes but still need to respond to raises;
-  // everyone including blinds must act if facing a raise. For open action, BB has matched.
-  // Preflop: everyone still needs to act once (including BB check option if limp around).
   return state
 }
 
@@ -177,14 +198,13 @@ function awardPot(state: HandState, winnerIds: number[], reason: 'fold-win' | 's
   state.winners = winnerIds
   state.street = 'over'
   const hero = state.seats.find((s) => s.isHero)!
-  state.heroDelta = hero.stack - START_STACK
+  state.heroDelta = hero.stack - state.heroStackAtStart
 
   const bestScore = state.results[0]?.score ?? 0
   const nutIds = state.results.filter((r) => r.score === bestScore).map((r) => r.seatId)
   state.missedNuts = nutIds.filter((id) => state.seats[id].folded)
 
   void reason
-  void hero
   state.message = ''
 
   setNeed(state, [])

@@ -1,18 +1,9 @@
 import { useState } from 'react'
-import {
-  ALL_RANKS,
-  ALL_SUITS,
-  cardKey,
-  handLabel,
-  isRedSuit,
-  rankDisplay,
-  sameCard,
-  suitSymbol,
-} from '../poker/cards'
+import { handLabel } from '../poker/cards'
 import { estimateEquity } from '../poker/equity'
 import { formatPct, formatPotOddsFormula, requiredEquity } from '../poker/potOdds'
 import type { Card } from '../poker/types'
-import { PlayingCard } from './PlayingCard'
+import { CardPicker } from './CardPicker'
 import './Calculator.css'
 
 interface Props {
@@ -30,20 +21,6 @@ export function Calculator({ onClose }: Props) {
   const winChance = hole ? estimateEquity(hole, opponents) : null
   const need = requiredEquity(pot, toCall)
 
-  function toggleCard(card: Card) {
-    setPicked((prev) => {
-      if (prev.some((c) => sameCard(c, card))) {
-        return prev.filter((c) => !sameCard(c, card))
-      }
-      if (prev.length >= 2) return [prev[1], card]
-      return [...prev, card]
-    })
-  }
-
-  function clearCards() {
-    setPicked([])
-  }
-
   return (
     <div className="calc">
       <header className="calc__top">
@@ -58,38 +35,8 @@ export function Calculator({ onClose }: Props) {
 
       <section className="calc__panel">
         <p className="calc__label">Твоя рука (выбери 2 карты)</p>
-        <div className="calc__picked">
-          {picked[0] ? <PlayingCard card={picked[0]} /> : <div className="calc__slot">1</div>}
-          {picked[1] ? <PlayingCard card={picked[1]} /> : <div className="calc__slot">2</div>}
-        </div>
+        <CardPicker picked={picked} onChange={setPicked} />
         {hole && <p className="calc__hand">{handLabel(hole)}</p>}
-        <button type="button" className="calc__clear" onClick={clearCards} disabled={picked.length === 0}>
-          Сбросить карты
-        </button>
-
-        <div className="calc__deck">
-          {ALL_SUITS.map((suit) => (
-            <div key={suit} className="calc__suit-row">
-              {ALL_RANKS.map((rank) => {
-                const card: Card = { rank, suit }
-                const selected = picked.some((c) => sameCard(c, card))
-                const red = isRedSuit(suit)
-                return (
-                  <button
-                    key={cardKey(card)}
-                    type="button"
-                    className={`calc__chip ${red ? 'is-red' : 'is-black'} ${selected ? 'is-selected' : ''}`}
-                    onClick={() => toggleCard(card)}
-                    aria-pressed={selected}
-                  >
-                    {rankDisplay(rank)}
-                    {suitSymbol(suit)}
-                  </button>
-                )
-              })}
-            </div>
-          ))}
-        </div>
 
         <label className="calc__field">
           <span>Игроков за столом (включая тебя)</span>

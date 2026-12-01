@@ -1,0 +1,155 @@
+.card-picker {
+  width: 100%;
+}
+
+.card-picker__picked {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.card-picker__card-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  line-height: 0;
+  flex: 0 0 auto;
+}
+
+.card-picker__card-btn .playing-card {
+  width: 72px;
+  height: 100.8px;
+  aspect-ratio: 2.5 / 3.5;
+}
+
+.card-picker__slot {
+  width: 72px;
+  height: 100.8px;
+  aspect-ratio: 2.5 / 3.5;
+  border-radius: 12px;
+  border: 2px dashed rgba(244, 232, 200, 0.35);
+  display: grid;
+  place-items: center;
+  color: rgba(244, 232, 200, 0.55);
+  font-size: 1.25rem;
+  font-weight: 700;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+
+.card-picker__slot.is-active {
+  border-color: rgba(212, 175, 55, 0.75);
+  color: #f0d78c;
+}
+
+.card-picker__hint {
+  margin: 0 0 8px;
+  text-align: center;
+  color: #c7d4c0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.card-picker__clear {
+  display: block;
+  margin: 0 auto 14px;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #c7d4c0;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.card-picker__clear:disabled {
+  opacity: 0.4;
+  cursor: default;
+  text-decoration: none;
+}
+
+.card-picker__label {
+  margin: 0 0 8px;
+  color: #d7e8d2;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.card-picker__ranks {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.card-picker__rank {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  min-height: 42px;
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff8e7;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.card-picker__rank.is-selected {
+  outline: 2px solid #d4af37;
+  outline-offset: 1px;
+  background: rgba(212, 175, 55, 0.22);
+}
+
+.card-picker__rank:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.card-picker__suits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.card-picker__suit {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  min-height: 52px;
+  background: #fffef8;
+  font-size: 1.55rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.card-picker__suit.is-red {
+  color: #c62828;
+}
+
+.card-picker__suit.is-black {
+  color: #15202b;
+}
+
+.card-picker__suit:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (max-width: 420px) {
+  .card-picker__ranks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .card-picker__card-btn .playing-card,
+  .card-picker__slot {
+    width: 64px;
+    height: 89.6px;
+  }
+}

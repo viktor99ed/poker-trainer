@@ -38,6 +38,8 @@ export interface HandState {
   message: string
   winners: number[]
   heroDelta: number | null
+  /** Стек героя на старте этой раздачи (для дельты руки) */
+  heroStackAtStart: number
   /** Что собралось бы на полном борде у каждого */
   results: HandResult[]
   /** Сфолдили, но на полном борде собрали бы лучшую руку */
@@ -46,7 +48,12 @@ export interface HandState {
 
 export interface SetupOptions {
   players: number
+  /** Общий стек, если stacks не заданы */
   startStack?: number
+  /** Стеки по местам с прошлой раздачи */
+  stacks?: number[]
+  heroSeat?: number
+  dealer?: number
   sb?: number
   bb?: number
 }

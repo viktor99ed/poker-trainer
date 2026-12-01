@@ -80,6 +80,26 @@ export function HandTrainer({ onClose }: Props) {
     setState(createHand({ players: count, startStack: START_STACK }))
   }
 
+  /** Новая раздача с теми же стеками (фишки сохраняются). */
+  function nextHand() {
+    if (!state) {
+      startHand()
+      return
+    }
+    clearTimer()
+    setBusy(false)
+    const heroSeat = state.seats.find((s) => s.isHero)?.id
+    setState(
+      createHand({
+        players: state.seats.length,
+        startStack: START_STACK,
+        stacks: state.seats.map((s) => s.stack),
+        heroSeat,
+        dealer: (state.dealer + 1) % state.seats.length,
+      }),
+    )
+  }
+
   useEffect(() => () => clearTimer(), [])
 
   useEffect(() => {
@@ -134,7 +154,9 @@ export function HandTrainer({ onClose }: Props) {
               onChange={(e) => setPlayers(Math.min(8, Math.max(2, Number(e.target.value) || 2)))}
             />
           </label>
-          <p className="hand__hint">Стек каждого: {formatChips(START_STACK)}. Блайнды 5 / 10.</p>
+          <p className="hand__hint">
+            Стартовый стек: {formatChips(START_STACK)}. Блайнды 5 / 10. Между раздачами фишки сохраняются.
+          </p>
           <button type="button" className="btn btn-next" onClick={() => startHand()}>
             Раздать
           </button>
@@ -234,7 +256,7 @@ export function HandTrainer({ onClose }: Props) {
                   {formatChips(state.heroDelta ?? 0)}
                 </strong>
               </p>
-              <button type="button" className="btn btn-next" onClick={() => startHand()}>
+              <button type="button" className="btn btn-next" onClick={nextHand}>
                 Следующая раздача
               </button>
               <button type="button" className="hand__reconfigure" onClick={() => setState(null)}>
