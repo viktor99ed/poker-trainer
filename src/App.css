@@ -1,7 +1,7 @@
 .app-shell {
   min-height: 100dvh;
   display: grid;
-  grid-template-columns: auto minmax(0, 560px) auto;
+  grid-template-columns: minmax(0, 560px) auto;
   justify-content: center;
   gap: 12px;
   padding: 16px 12px 20px;
@@ -16,7 +16,7 @@
   max-width: 560px;
 }
 
-.side-rail {
+.tool-nav {
   position: sticky;
   top: 16px;
   padding-top: 8px;
@@ -25,7 +25,7 @@
   gap: 10px;
 }
 
-.side-rail__btn {
+.tool-nav__btn {
   appearance: none;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
@@ -37,21 +37,21 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   cursor: pointer;
-  min-height: 160px;
+  min-height: 150px;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
-.side-rail__btn--hands {
+.tool-nav__btn--hands {
   border-color: rgba(126, 200, 160, 0.55);
   background: linear-gradient(180deg, #245a6b, #14343d);
 }
 
-.side-rail__btn--sheet {
+.tool-nav__btn--sheet {
   border-color: rgba(240, 215, 140, 0.55);
   background: linear-gradient(180deg, #6b5a24, #3d3214);
 }
 
-.side-rail__btn span {
+.tool-nav__btn span {
   display: block;
   margin-top: 8px;
   font-size: 0.78rem;
@@ -71,7 +71,7 @@
 .brand {
   margin: 0;
   font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
-  font-size: clamp(1.5rem, 5vw, 1.9rem);
+  font-size: clamp(1.35rem, 5vw, 1.9rem);
   font-weight: 800;
   letter-spacing: 0.02em;
   color: #f4e8c8;
@@ -82,6 +82,8 @@
   gap: 12px;
   font-size: 0.9rem;
   color: #c7d4c0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .stats-bar strong {
@@ -211,6 +213,7 @@
   font-weight: 800;
   cursor: pointer;
   transition: transform 0.12s ease, filter 0.12s ease;
+  touch-action: manipulation;
 }
 
 .btn:active {
@@ -277,6 +280,7 @@
   font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
   font-size: 0.9rem;
   color: #f0d78c;
+  overflow-wrap: anywhere;
 }
 
 .foot {
@@ -286,52 +290,120 @@
   color: #8fa38a;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .app-shell {
     grid-template-columns: 1fr;
-    padding-bottom: 78px;
+    padding: 12px 10px calc(78px + env(safe-area-inset-bottom));
+    gap: 0;
   }
 
-  .side-rail {
+  .app {
+    min-height: auto;
+    max-width: none;
+  }
+
+  .tool-nav {
     position: fixed;
+    left: 0;
+    right: 0;
     bottom: 0;
     top: auto;
-    padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
-    background: linear-gradient(180deg, transparent, rgba(8, 17, 12, 0.95) 30%);
-    z-index: 20;
+    z-index: 25;
     flex-direction: row;
+    gap: 8px;
+    padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, transparent, rgba(8, 17, 12, 0.96) 28%);
   }
 
-  .side-rail--left {
-    left: 0;
-    right: 66%;
-  }
-
-  .side-rail--right {
-    left: 34%;
-    right: 0;
-  }
-
-  .side-rail__btn {
+  .tool-nav__btn {
     writing-mode: horizontal-tb;
     transform: none;
-    width: 100%;
+    flex: 1;
     min-height: 52px;
+    min-width: 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 10px 8px;
-    font-size: 0.85rem;
+    gap: 2px;
+    padding: 8px 6px;
+    font-size: 0.78rem;
+    letter-spacing: 0;
+    border-radius: 12px;
   }
 
-  .side-rail__btn span {
+  .tool-nav__btn span {
     margin-top: 0;
-    font-size: 0.7rem;
+    font-size: 0.65rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .table__felt {
+    border-radius: 22px;
+    padding: 20px 14px 18px;
+  }
+
+  .hole-cards {
+    gap: 10px;
+  }
+
+  .meta {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .meta dd {
+    font-size: 1.05rem;
+  }
+
+  .meta__icon--chips img,
+  .meta__icon--img img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .prompt {
+    font-size: 1.05rem;
+  }
+
+  .btn {
+    min-height: 52px;
+    font-size: 1.05rem;
+  }
+
+  .result {
+    padding: 14px 12px;
+  }
+
+  .result__title {
+    font-size: 1.25rem;
+  }
+
+  .result__math {
+    font-size: 0.92rem;
+    padding-left: 16px;
+  }
+
+  .foot {
+    margin-bottom: 4px;
   }
 }
 
 @media (max-width: 420px) {
+  .top {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .stats-bar {
+    width: 100%;
+    justify-content: flex-start;
+    font-size: 0.85rem;
+  }
+
   .meta {
     grid-template-columns: 1fr;
   }
@@ -341,10 +413,15 @@
     justify-content: space-between;
     align-items: center;
     text-align: left;
+    padding: 10px 12px;
   }
 
   .meta dt {
     margin: 0;
     justify-content: flex-start;
+  }
+
+  .actions__row {
+    gap: 10px;
   }
 }

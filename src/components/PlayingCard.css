@@ -1,7 +1,7 @@
 .playing-card {
   --card-fs: 15px;
   position: relative;
-  width: clamp(88px, 22vw, 120px);
+  width: clamp(76px, 28vw, 120px);
   aspect-ratio: 2.5 / 3.5;
   border-radius: 12px;
   background: linear-gradient(160deg, #fffef8 0%, #f3efe4 100%);

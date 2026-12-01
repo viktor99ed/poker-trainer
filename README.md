@@ -13,7 +13,7 @@
 Дважды кликни `открыть.bat` или:
 
 ```bash
-cd C:\Users\vk555\Projects\poker-trainer
+cd "D:\projects\poker trainer"
 npm run dev
 ```
 

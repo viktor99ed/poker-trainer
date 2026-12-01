@@ -2,7 +2,17 @@
   min-height: 100dvh;
   max-width: 720px;
   margin: 0 auto;
-  padding: 16px 16px 28px;
+  padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 640px) {
+  .hand {
+    padding: 12px 10px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .hand__top {
+    flex-wrap: wrap;
+  }
 }
 
 .hand__top {

@@ -58,17 +58,6 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <aside className="side-rail side-rail--left" aria-label="Шпаргалка">
-        <button
-          type="button"
-          className="side-rail__btn side-rail__btn--sheet"
-          onClick={() => setSheetOpen(true)}
-        >
-          Сила рук
-          <span>шпаргалка</span>
-        </button>
-      </aside>
-
       <div className="app">
         <header className="top">
           <p className="brand">Poker Trainer</p>
@@ -154,14 +143,22 @@ export default function App() {
         </main>
 
         <footer className="foot">
-          Локальный тренажёр шансов банка. Без публикации в интернет.
+          Тренажёр шансов банка. Можно поставить на телефон как приложение.
         </footer>
       </div>
 
-      <aside className="side-rail side-rail--right" aria-label="Режимы">
+      <nav className="tool-nav" aria-label="Режимы">
         <button
           type="button"
-          className="side-rail__btn"
+          className="tool-nav__btn tool-nav__btn--sheet"
+          onClick={() => setSheetOpen(true)}
+        >
+          Сила руки
+          <span>выбрать карты</span>
+        </button>
+        <button
+          type="button"
+          className="tool-nav__btn"
           onClick={() => setScreen('calculator')}
         >
           Калькулятор
@@ -169,13 +166,13 @@ export default function App() {
         </button>
         <button
           type="button"
-          className="side-rail__btn side-rail__btn--hands"
+          className="tool-nav__btn tool-nav__btn--hands"
           onClick={() => setScreen('hands')}
         >
           Раздачи
           <span>тренировка</span>
         </button>
-      </aside>
+      </nav>
 
       <StrengthSheet
         playersTotal={playersTotal}
